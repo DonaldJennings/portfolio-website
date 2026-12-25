@@ -1,6 +1,6 @@
 'use client';
 
-import type { ExperienceEntry, ExperienceRole } from '@/lib/admin/contentStore';
+import type { ExperienceEntry, ExperienceRole } from '@/lib/content/contentStore';
 import JobCard from '@/components/molecules/JobCard';
 
 type CurrentRoleInfo = ExperienceRole & {

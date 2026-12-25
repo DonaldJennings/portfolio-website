@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getContentStore } from '@/lib/admin/contentStore';
+import { getContentStore } from '@/lib/content/contentStore';
 
 export async function GET() {
   const publications = getContentStore().publications;

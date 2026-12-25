@@ -1,4 +1,4 @@
-import { getContentStore } from '@/lib/admin/contentStore';
+import { getContentStore } from '@/lib/content/contentStore';
 import HomeClient from './HomeClient';
 
 export default function Home() {

@@ -3,7 +3,7 @@ import SkillsSection from '@/components/organisms/SkillsSection';
 import CertificationsSection from '@/components/organisms/CertificationsSection';
 import InterestsSection from '@/components/organisms/InterestsSection';
 import AwardsSection from '@/components/organisms/AwardsSection';
-import type { SkillCategoryEntry, AwardEntry, InterestEntry } from '@/lib/admin/contentStore';
+import type { SkillCategoryEntry, AwardEntry, InterestEntry } from '@/lib/content/contentStore';
 
 type AboutSidebarProps = {
   categories: SkillCategoryEntry[];

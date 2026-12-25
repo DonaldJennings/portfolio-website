@@ -1,5 +1,5 @@
 import React from 'react';
-import type { SkillCategoryEntry } from '@/lib/admin/contentStore';
+import type { SkillCategoryEntry } from '@/lib/content/contentStore';
 
 const ACCENT_MAP: Record<string, string> = {
   blue: 'text-blue-400',

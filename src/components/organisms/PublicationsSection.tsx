@@ -1,6 +1,6 @@
 import React from 'react';
 import PublicationItem from '@/components/atoms/PublicationItem';
-import type { PublicationEntry } from '@/lib/admin/contentStore';
+import type { PublicationEntry } from '@/lib/content/contentStore';
 
 type PublicationsSectionProps = {
   publications: PublicationEntry[];

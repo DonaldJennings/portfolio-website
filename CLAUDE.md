@@ -20,9 +20,9 @@ No test runner is configured.
 
 ### Content System
 
-All content (blog posts, projects, experience, education, profile) lives in a single JSON store at `src/data/admin-content.json`. This is the source of truth for everything rendered on the site.
+All content (blog posts, projects, experience, education, profile) lives in a single JSON store at `src/data/content.json`. This is the source of truth for everything rendered on the site.
 
-- `src/lib/admin/storeFile.ts` — reads/writes the JSON store. In production, the file is webpack-bundled so Netlify serverless functions can access it without filesystem access.
+- `src/lib/content/storeFile.ts` — reads the JSON store. In production, the file is webpack-bundled so Netlify serverless functions can access it without filesystem access.
 - `src/lib/devblog.ts` and `src/lib/projects.ts` — query helpers that call `readStoreFile()` and return typed data.
 - Blog/project posts contain MDX as strings. `src/lib/compileMDX.tsx` compiles them at runtime using `next-mdx-remote` with `rehype-pretty-code` (GitHub Dark theme).
 
@@ -31,7 +31,6 @@ All content (blog posts, projects, experience, education, profile) lives in a si
 - `/` — Home (landing page with experience, education, hero sections)
 - `/blog` and `/blog/[slug]` — Blog listing and individual posts (SSG via `generateStaticParams`)
 - `/projects` and `/projects/[slug]` — Same pattern as blog
-- `/admin` — Admin portal with GitHub OAuth; content editing writes back to the JSON store via `/api/admin/content`
 
 ### Component Structure (Atomic Design)
 
