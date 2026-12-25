@@ -1,14 +1,22 @@
 ---
-title: 'Breaking the Monolith: Modular Multi-Tiered Load Balancing in Serverless Computing'
+title: 'AutoNDP load balancer'
 date: '2024-06-15'
-description: 'A deep dive into my contribution to dynamic, multi-tiered load balancing for scalable serverless systems.'
-excerpt: 'How I redesigned the AutoNDP architecture to support modular, policy-driven load balancing—achieving greater scalability and flexibility in serverless computing.'
-tags: ['serverless', 'load-balancing', 'architecture', 'faasm', 'distributed-systems']
-author:
-  name: 'Donald Jennings'
-  avatarUrl: '/images/dj-avatar.png'
-  readingTime: '3 min read'
-image: '/images/funclets-card-image.png'
+summary: 'Policy-driven load balancing for a serverless runtime that moves code to the data.'
+image: '/images/funclets.png'
+imageAlt: 'Diagram of a function call split between compute and storage nodes'
+repoUrl: 'https://github.com/auto-ndp'
+status: 'archived'
+role: 'team'
+stack:
+  - 'C'
+  - 'C++'
+  - 'Python'
+  - 'Ceph'
+featured: false
+order: 4
+problem: 'AutoNDP is an implementation of a FaaS runtime that allows code-migration to enable near-data processing. How can we define an intelligent, policy-driven, load balancer for this runtime that allows informed code offloading in a distributed environment?'
+highlights:
+  - '3.13× lower median latency for I/O-intensive workloads.'
+  - '10× reduction in latency variance under high concurrency.'
+  - 'More stable throughput with reduced queuing effects.'
 ---
-
-Hello World

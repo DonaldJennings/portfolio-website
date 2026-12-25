@@ -45,3 +45,10 @@ desktop.ini
 
 # Optional: ignore static export artifacts
 *.exported.html
+
+# TypeScript
+next-env.d.ts
+*.tsbuildinfo
+
+# Written by next dev
+AGENTS.md

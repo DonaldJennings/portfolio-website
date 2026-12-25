@@ -1,58 +1,46 @@
-import ScrollProgressBar from '@/components/atoms/ScrollProgressBar';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Host_Grotesk } from 'next/font/google';
+import SiteFooter from '@/components/SiteFooter';
+import SiteHeader from '@/components/SiteHeader';
+import { site } from '@/content/site';
 import './globals.css';
 
-import NavBar from '@/components/organisms/NavBar';
-import { ThemeProvider } from '@/components/context/ThemeContext';
-import '../styles/mdx.css';
-
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
-
-import ActiveBackdrop from '@/components/organisms/ActiveBackdrop';
-import RadialGradientOverlay from '@/components/atoms/RadialGradientOverlay';
-import { Analytics } from '@vercel/analytics/next';
-
-const spaceGrotesk = Space_Grotesk({
+const hostGrotesk = Host_Grotesk({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-host-grotesk',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-});
+const title = `${site.name}, ${site.jobTitle}`;
 
 export const metadata: Metadata = {
-  title: 'Donald Jennings - Portfolio',
-  description: 'Portfolio website',
-  icons: {
-    icon: '/favicon.svg',
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.intro,
+  icons: { icon: '/favicon.svg' },
+  openGraph: {
+    title,
+    description: site.intro,
+    siteName: site.name,
+    type: 'website',
+    locale: 'en_GB',
   },
 };
 
-export default function RootLayout({
-  children,
-  modal,
-}: {
-  children: React.ReactNode;
-  modal?: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: '#000000' };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-color-scheme="cobalt" data-mode="dark">
-      <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased site-bg relative`}>
-        <ThemeProvider>
-          <ScrollProgressBar />
-          <RadialGradientOverlay />
-          <ActiveBackdrop />
-          {/* Main Content */}
-          <div className="relative z-20">
-            <NavBar />
-            {children}
-            <Analytics />
-          </div>
-        </ThemeProvider>
-        {/* Parallel route modal slot — renders project overlay when intercepted */}
-        {modal}
+    <html lang="en-GB" className={hostGrotesk.variable} data-scroll-behavior="smooth">
+      <body>
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-ink px-4 py-3 text-base text-page focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

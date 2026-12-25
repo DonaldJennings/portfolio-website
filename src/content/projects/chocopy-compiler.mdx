@@ -1,0 +1,26 @@
+---
+title: 'ChocoPy compiler'
+date: '2022-09-10'
+summary: 'A typed subset of Python compiled to LLVM IR, with constant folding and dead code elimination.'
+image: '/images/chocopy.png'
+imageAlt: 'Disassembly listing open in a code editor'
+status: 'archived'
+role: 'solo'
+stack:
+  - 'Python'
+  - 'LLVM'
+  - 'Assembly'
+  - 'C'
+featured: false
+order: 5
+problem: |-
+  As part of a third-year university coursework, I was tasked with implementing a compiler for ChocoPy, a statically-typed subset of Python designed for teaching compiler construction. The objective was to build a complete compilation pipeline that translates high-level source code into LLVM IR, while adhering to a formally defined language specification.
+
+  This project provided a structured environment to explore the core stages of compilation, including parsing, semantic analysis, and code generation, as well as the challenges of enforcing a static type system and producing correct low-level representations of high-level programs.
+highlights:
+  - 'Delivered a fully working compiler as part of assessed coursework'
+  - 'Implemented core stages: parsing → AST construction → semantic analysis → LLVM IR generation'
+  - 'Followed a formal language specification, ensuring correctness against defined behaviour'
+  - 'Implemented static type checking, catching type errors at compile time'
+  - 'Designed and implemented compiler optimisation passes beyond coursework requirements (constant folding, dead code elimination)'
+---
