@@ -92,10 +92,9 @@ export const career: CareerItem[] = [
     dates: '2025 to 2026',
     start: 2025.5,
     end: 2026.5,
-    summary:
-      'Took the lead on design and implementation, from requirements to release. Won a Leonardo Innovation Award in 2025.',
+    summary: 'Took the lead on design and implementation, from requirements to release.',
     detail:
-      'Took the lead on design and implementation, across the full lifecycle from requirements to release. Won a Leonardo Innovation Award in 2025.',
+      'Took the lead on design and implementation, across the full lifecycle from requirements to release.',
   },
   {
     id: 'senior',
@@ -245,8 +244,8 @@ export const qualifications: { label: string; values: string[] }[] = [
   { label: 'Registration', values: ['Incorporated Engineer (IEng), Member of the IET'] },
   { label: 'Certificate', values: ['SAFe 6.0 Scrum Master'] },
   {
-    label: 'Awards',
-    values: ['Leonardo Innovation Award, 2025', 'Edinburgh Award, 2022 and 2023'],
+    label: 'Award',
+    values: ['Edinburgh Award, 2022 and 2023'],
   },
 ];
 
