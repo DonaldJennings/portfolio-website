@@ -16,6 +16,8 @@ npm run format:check  # Prettier (check only)
 
 No test runner is configured.
 
+Netlify installs without dev dependencies, so anything `next build` needs (Tailwind, TypeScript, `@types/*`) belongs in `dependencies`.
+
 ## Architecture
 
 **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-mdx-remote, Netlify.
@@ -29,7 +31,7 @@ src/
 public/         # images/, favicon.svg, __forms.html
 ```
 
-Routes: `/`, `/work`, `/research`, `/projects`, `/projects/[slug]`, `/blog`, `/blog/[slug]`. `/about` redirects to `/work` and `/contact` to `/#contact` (`next.config.ts`). The `[slug]` routes are generated statically with `dynamicParams = false`.
+Routes: `/`, `/work`, `/research`, `/projects`, `/projects/[slug]`, `/blog`, `/blog/[slug]`. `/about` redirects to `/work` and `/contact` to `/#contact` (`next.config.ts`). The `[slug]` routes are generated statically and call `notFound()` for unknown slugs. Do not set `dynamicParams = false`: on Netlify's runtime it returns a 500 instead of a 404.
 
 ## Content system
 

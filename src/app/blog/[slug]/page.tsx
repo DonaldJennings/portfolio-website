@@ -10,8 +10,6 @@ import { renderMdx } from '@/lib/mdx';
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getPosts().map(({ slug }) => ({ slug }));
 }
