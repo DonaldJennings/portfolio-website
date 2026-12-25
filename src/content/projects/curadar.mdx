@@ -1,0 +1,21 @@
+---
+title: 'cuRadar'
+date: '2026-08-01'
+summary: 'A signal-processing pipeline in CUDA, built to see where the time goes on a GPU. In progress.'
+image: '/images/curadar-project-cover.svg'
+imageAlt: 'Diagram of a radar sweep, labelled cuRadar, with range-Doppler, CA-CFAR and beamforming stages'
+status: 'wip'
+role: 'solo'
+stack:
+  - 'CUDA'
+  - 'C++'
+  - 'Python'
+featured: false
+order: 3
+problem: 'Modern radar systems generate large volumes of raw ADC data that must be transformed through range-doppler processing, detection, and beamforming stages under tight latency constraints. cuRadar explores how a full radar signal processing chain — from raw samples through to detections — can be implemented and accelerated on the GPU using CUDA, as a way to build hands-on intuition for heterogeneous, high-performance signal processing pipelines.'
+highlights:
+  - 'Simulated raw radar signal generation for a configurable pipeline input'
+  - 'GPU-accelerated Range-Doppler processing using CUDA-based FFTs'
+  - 'CA-CFAR (Cell-Averaging Constant False Alarm Rate) detection implemented as a CUDA kernel'
+  - 'Bartlett beamforming for angle-of-arrival estimation on the GPU'
+---

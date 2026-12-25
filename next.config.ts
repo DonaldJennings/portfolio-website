@@ -1,16 +1,22 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
+
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+];
 
 const nextConfig: NextConfig = {
-  images: {
-    dangerouslyAllowSVG: true,
-    contentDispositionType: 'attachment',
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+  poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: '/about', destination: '/work', permanent: true },
+      { source: '/contact', destination: '/#contact', permanent: true },
+    ];
   },
-  outputFileTracingIncludes: {
-    '/blog': ['./src/content/dev-blog/**/*.mdx', './src/data/*.json'],
-    '/blog/[slug]': ['./src/content/dev-blog/**/*.mdx', './src/data/*.json'],
-    '/projects': ['./src/content/projects/**/*.mdx', './src/data/*.json'],
-    '/projects/[slug]': ['./src/content/projects/**/*.mdx', './src/data/*.json'],
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }];
   },
 };
 

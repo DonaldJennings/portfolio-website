@@ -1,13 +1,18 @@
-<html>
-  <head></head>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Form definitions</title>
+  </head>
   <body>
-    <form name="contact" data-netlify="true" hidden>
+    <!-- Netlify reads this file at deploy time. Field names must match ContactForm.tsx. -->
+    <form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="contact" />
-      <input name="name" type="text" />
-      <input name="email" type="email" />
-      <input name="subject" type="text" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
       <textarea name="message"></textarea>
-    </form>
     </form>
   </body>
 </html>
