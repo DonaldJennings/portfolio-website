@@ -1,6 +1,6 @@
-import { readStoreFile, writeStoreFile } from '@/lib/admin/storeFile';
+import { readStoreFile } from '@/lib/content/storeFile';
 
-export type AdminPost = {
+export type Post = {
   slug: string;
   title: string;
   date: string;
@@ -16,7 +16,7 @@ export type AdminPost = {
   content: string;
 };
 
-export type AdminProject = {
+export type Project = {
   slug: string;
   title: string;
   date: string;
@@ -56,12 +56,6 @@ export type EducationEntry = {
   dateRange?: string;
   description: string[];
   borderColor?: string;
-};
-
-export type GithubRepoEntry = {
-  owner: string;
-  repo: string;
-  projectName?: string;
 };
 
 export type PublicationEntry = {
@@ -124,13 +118,12 @@ export type LandingData = {
   navLinks: LandingNavLink[];
 };
 
-export type AdminContentStore = {
-  posts: AdminPost[];
-  projects: AdminProject[];
+export type ContentStore = {
+  posts: Post[];
+  projects: Project[];
   experience: ExperienceEntry[];
   education: EducationEntry[];
   publications: PublicationEntry[];
-  githubRepos: GithubRepoEntry[];
   profile: ProfileData;
   highlights: HighlightEntry[];
   skillCategories: SkillCategoryEntry[];
@@ -154,14 +147,13 @@ const DEFAULT_LANDING: LandingData = {
   ],
 };
 
-function createDefaultStore(): AdminContentStore {
+function createDefaultStore(): ContentStore {
   return {
     posts: [],
     projects: [],
     experience: [],
     education: [],
     publications: [],
-    githubRepos: [],
     profile: { name: '', role: '', company: '', location: '', bio: '', statusLabel: '' },
     highlights: [],
     skillCategories: [],
@@ -172,11 +164,11 @@ function createDefaultStore(): AdminContentStore {
   };
 }
 
-export function getContentStore(): AdminContentStore {
-  const stored = readStoreFile<AdminContentStore>();
+export function getContentStore(): ContentStore {
+  const stored = readStoreFile<ContentStore>();
   if (stored) {
     // Work with a looser record to safely normalize older persisted shapes
-    const result = stored as Partial<AdminContentStore> & Record<string, unknown>;
+    const result = stored as Partial<ContentStore> & Record<string, unknown>;
 
     // Migrate experience: old flat {company, role, dates, ...} → new {company, logoUrl, roles[]}
     const rawExperience = result.experience;
@@ -268,14 +260,8 @@ export function getContentStore(): AdminContentStore {
       };
     }
 
-    return result as AdminContentStore;
+    return result as ContentStore;
   }
 
-  const initial = createDefaultStore();
-  writeStoreFile(initial);
-  return initial;
-}
-
-export function saveContentStore(store: AdminContentStore) {
-  writeStoreFile(store);
+  return createDefaultStore();
 }

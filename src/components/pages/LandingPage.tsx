@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import HeroSection from '@/components/organisms/HeroSection';
-import type { LandingData } from '@/lib/admin/contentStore';
+import type { LandingData } from '@/lib/content/contentStore';
 
 interface LandingPageProps {
   name: string;

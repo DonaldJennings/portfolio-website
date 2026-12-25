@@ -1,6 +1,6 @@
 'use client';
 
-import type { EducationEntry, PublicationEntry, AwardEntry } from '@/lib/admin/contentStore';
+import type { EducationEntry, PublicationEntry, AwardEntry } from '@/lib/content/contentStore';
 import EducationCard from '@/components/molecules/EducationCard';
 
 type EducationShowcaseProps = {

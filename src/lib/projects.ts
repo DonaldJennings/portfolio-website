@@ -1,4 +1,4 @@
-import { readStoreFile } from '@/lib/admin/storeFile';
+import { readStoreFile } from '@/lib/content/storeFile';
 
 export type ProjectMeta = {
   title: string;

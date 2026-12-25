@@ -536,18 +536,6 @@
       "doi": "N/A"
     }
   ],
-  "githubRepos": [
-    {
-      "owner": "DonaldJennings",
-      "repo": "portfolio-website",
-      "projectName": ""
-    },
-    {
-      "owner": "DonaldJennings",
-      "repo": "arche",
-      "projectName": ""
-    }
-  ],
   "profile": {
     "name": "Donald",
     "role": "Senior Software Engineer",

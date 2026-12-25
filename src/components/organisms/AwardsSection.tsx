@@ -1,5 +1,5 @@
 import React from 'react';
-import type { AwardEntry } from '@/lib/admin/contentStore';
+import type { AwardEntry } from '@/lib/content/contentStore';
 
 export default function AwardsSection({ awards }: { awards: AwardEntry[] }) {
   if (awards.length === 0) return null;

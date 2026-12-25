@@ -1,6 +1,6 @@
 import React from 'react';
 import EducationCard from '@/components/molecules/EducationCard';
-import type { EducationEntry } from '@/lib/admin/contentStore';
+import type { EducationEntry } from '@/lib/content/contentStore';
 
 type EducationSectionProps = {
   education: EducationEntry[];

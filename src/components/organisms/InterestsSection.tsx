@@ -1,5 +1,5 @@
 import React from 'react';
-import type { InterestEntry } from '@/lib/admin/contentStore';
+import type { InterestEntry } from '@/lib/content/contentStore';
 
 export default function InterestsSection({ interests }: { interests: InterestEntry[] }) {
   if (interests.length === 0) return null;

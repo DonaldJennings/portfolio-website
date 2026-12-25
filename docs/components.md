@@ -12,7 +12,6 @@ graph TD
         LP[LandingPage]
         CPP[ContentPostPage]
         APP[AboutPageClient]
-        APC[AdminPortalClient]
         BPI[BlogPostInner]
         PDP[ProjectDashboardPage]
     end
@@ -160,7 +159,6 @@ Full-page layouts assembled from organisms. One per route, plus shared templates
 | `ProjectDashboardPage` | `/projects/[slug]` | Project detail with stats, hero, MDX body |
 | `AboutPageClient` | `/about` | Profile, skills, awards, certifications |
 | `ContactPageContent` | `/contact` | Contact form + info |
-| `AdminPortalClient` | `/admin/*` | Multi-tab admin UI panel |
 | `ContentLandingPage` | `/blog` | Blog listing with filter |
 | `BlogLandingPage` | `/blog` (variant) | Alternative blog listing layout |
 | `ProjectsLandingPage` | `/projects` | Projects listing with filter |

@@ -1,7 +1,7 @@
 'use client';
 
 import JobCard from '@/components/molecules/JobCard';
-import type { ExperienceEntry } from '@/lib/admin/contentStore';
+import type { ExperienceEntry } from '@/lib/content/contentStore';
 
 type ExperienceListProps = {
   jobs: ExperienceEntry[];

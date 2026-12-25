@@ -6,13 +6,13 @@ All site content lives in a single JSON file. This document covers the data sche
 
 ## Data Store
 
-**File:** `src/data/admin-content.json`
+**File:** `src/data/content.json`
 
 This is the single source of truth for everything on the site. It is never split across multiple files or a database.
 
 ```mermaid
 graph LR
-    JSON[(admin-content.json)]
+    JSON[(content.json)]
 
     JSON --> Posts["posts[]<br/>blog posts + MDX"]
     JSON --> Projects["projects[]<br/>project entries + MDX"]
@@ -26,7 +26,6 @@ graph LR
     JSON --> Interests["interests[]"]
     JSON --> Awards["awards[]"]
     JSON --> Certifications["certifications[]"]
-    JSON --> GithubRepos["githubRepos[]"]
 ```
 
 ---
@@ -35,9 +34,9 @@ graph LR
 
 ```mermaid
 flowchart TD
-    JSON[(admin-content.json)]
+    JSON[(content.json)]
 
-    subgraph storeFile["lib/admin/storeFile.ts"]
+    subgraph storeFile["lib/content/storeFile.ts"]
         Read["readStoreFile()"]
     end
 
@@ -52,7 +51,7 @@ flowchart TD
     subgraph helpers["Query Helpers"]
         Blog["lib/devblog.ts<br/>getDevBlogPosts()<br/>getDevBlogPost(slug)"]
         Proj["lib/projects.ts<br/>getAllProjects()<br/>getProject(slug)"]
-        Store["lib/admin/contentStore.ts<br/>getContentStore()<br/>full typed store"]
+        Store["lib/content/contentStore.ts<br/>getContentStore()<br/>full typed store"]
     end
 
     Dev --> helpers
@@ -73,7 +72,7 @@ sequenceDiagram
     participant Build as Next.js Build
     participant SP as generateStaticParams()
     participant Helper as devblog.ts / projects.ts
-    participant Store as admin-content.json
+    participant Store as content.json
     participant MDX as compileMDX.tsx
     participant Page as Static HTML
 
@@ -99,7 +98,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    Store[(admin-content.json)]
+    Store[(content.json)]
     Store --> CS["getContentStore()"]
     CS --> Profile["profile{}"]
     CS --> Landing["landing{}"]
@@ -144,7 +143,7 @@ flowchart LR
 
 ## Data Schema
 
-### `AdminPost`
+### `Post`
 ```typescript
 {
   slug: string;
@@ -159,7 +158,7 @@ flowchart LR
 }
 ```
 
-### `AdminProject`
+### `Project`
 ```typescript
 {
   slug: string;
@@ -229,32 +228,10 @@ flowchart LR
 
 ## Schema Migration
 
-`src/lib/admin/contentStore.ts` includes a migration layer that normalises legacy JSON shapes to the current schema on read. This allows the store to evolve without a hard cutover — old data is quietly upgraded in memory.
+`src/lib/content/contentStore.ts` includes a migration layer that normalises legacy JSON shapes to the current schema on read. This allows the store to evolve without a hard cutover — old data is quietly upgraded in memory.
 
 ---
 
-## Admin Content Save Flow
+## Updating Content
 
-```mermaid
-sequenceDiagram
-    participant Admin as Admin UI
-    participant API as PUT /api/admin/content
-    participant Env as Environment
-    participant Disk as Filesystem (dev)
-    participant GH as GitHub API (prod)
-
-    Admin->>API: PUT { store payload }
-    API->>API: Verify admin_session cookie
-    API->>Env: Check GITHUB_TOKEN
-    alt Development (no GITHUB_TOKEN)
-        API->>Disk: writeStoreFile(payload)
-        Disk-->>Admin: 200 OK
-    else Production
-        API->>GH: Create branch admin-content-update-{ts}
-        API->>GH: Commit admin-content.json to branch
-        API->>GH: Open / update PR "Admin content updates"
-        GH-->>Admin: 200 OK (PR URL returned)
-    end
-```
-
-In production, content changes never land directly on `main` — they always go through a PR that can be reviewed before merging and triggering a rebuild.
+Edit `src/data/content.json` directly, add any images to `public/images/`, and commit. Netlify rebuilds the site when the change is merged. `npm run dev` picks up edits to the file without a restart.

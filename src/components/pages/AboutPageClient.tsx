@@ -10,7 +10,7 @@ import type {
   AwardEntry,
   InterestEntry,
   HighlightEntry,
-} from '@/lib/admin/contentStore';
+} from '@/lib/content/contentStore';
 
 type Section = 'overview' | 'experience' | 'education' | 'skills';
 

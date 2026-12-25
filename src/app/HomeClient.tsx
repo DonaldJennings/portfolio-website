@@ -1,7 +1,7 @@
 'use client';
 
 import LandingPage from '@/components/pages/LandingPage';
-import type { ProfileData, LandingData } from '@/lib/admin/contentStore';
+import type { ProfileData, LandingData } from '@/lib/content/contentStore';
 
 type HomeClientProps = {
   profile: ProfileData;
